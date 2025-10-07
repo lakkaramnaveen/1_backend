@@ -1,0 +1,25 @@
+package com;
+
+import java.util.concurrent.CompletableFuture;
+
+public class _1 {
+	void main() {
+		
+	CompletableFuture<String> cookies = CompletableFuture.supplyAsync(() -> {
+	    Thread.sleep(2000);
+	    return "Cookies ready!";
+	});
+
+	CompletableFuture<String> laundry = CompletableFuture.supplyAsync(() -> {
+	    Thread.sleep(3000);
+	    return "Laundry done!";
+	});
+
+	CompletableFuture<Void> all = CompletableFuture.allOf(cookies, laundry);
+	all.join();
+
+	System.out.println(cookies.join());
+	System.out.println(laundry.join());
+
+	}
+}

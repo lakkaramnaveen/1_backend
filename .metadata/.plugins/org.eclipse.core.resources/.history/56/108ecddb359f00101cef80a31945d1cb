@@ -1,0 +1,22 @@
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dao.CounterRepo;
+import com.example.demo.model.Counter;
+
+@Service
+public class CounterServiceImpl implements CounterService{
+	
+	@Autowired
+	private CounterRepo counterRepo;
+
+	@Override
+	public Counter saveCount(int value) {
+		Counter counter = new Counter();
+        counter.setValue(value);
+        return counterRepo.save(counter);
+	}
+
+}

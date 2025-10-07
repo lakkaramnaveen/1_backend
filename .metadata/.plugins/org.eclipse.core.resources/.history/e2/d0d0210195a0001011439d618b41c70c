@@ -1,0 +1,22 @@
+package com.example.demo.controller;
+
+@RestController
+public class AuthController {
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private JwtUtil jwtUtil;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
+        String username = request.get("username");
+        String password = request.get("password");
+
+        return userRepository.findByUsername(username)
+                .filter(u -> passwordEncoder.matches(password, u.getPassword()))
+                .map(u -> ResponseEntity.ok(Map.of("token", jwtUtil.generateToken(username))))
+                .orElse(ResponseEntity.status(401).body("Invalid credentials"));
+    }
+}

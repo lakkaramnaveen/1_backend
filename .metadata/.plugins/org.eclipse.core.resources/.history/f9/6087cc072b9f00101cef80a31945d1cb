@@ -1,0 +1,13 @@
+package com.example.demo.service;
+
+import com.example.demo.model.Counter;
+
+public class CounterServiceImpl implements CounterService{
+
+	@Override
+	public Counter saveCount(int count) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

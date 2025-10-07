@@ -1,0 +1,5 @@
+package com.pl.demo.model;
+
+public class ApiCallRecord {
+
+}

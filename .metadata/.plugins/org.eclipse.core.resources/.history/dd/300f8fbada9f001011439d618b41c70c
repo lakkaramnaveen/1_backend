@@ -1,0 +1,34 @@
+package com;
+
+import java.util.concurrent.CompletableFuture;
+
+public class Main {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+	
+	public CompletableFuture<String> task1(){
+		return CompletableFuture.supplyAsync(() -> {
+			try {
+				Thread.sleep(1000);
+			}catch(InterruptedException e) {
+				Thread.currentThread().interrupt();
+			}
+			return "Task 1";
+		});
+	}
+	
+	public CompletableFuture<String> task1(){
+		return CompletableFuture.supplyAsync(() -> {
+			try {
+				Thread.sleep(1000);
+			}catch(InterruptedException e) {
+				Thread.currentThread().interrupt();
+			}
+			return "Task 1";
+		});
+	}
+
+}

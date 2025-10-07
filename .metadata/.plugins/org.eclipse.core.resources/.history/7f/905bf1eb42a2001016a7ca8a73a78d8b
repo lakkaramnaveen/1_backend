@@ -1,0 +1,20 @@
+package com;
+
+public class _1 {
+	CompletableFuture<String> cookies = CompletableFuture.supplyAsync(() -> {
+	    sleep(2000);
+	    return "Cookies ready!";
+	});
+
+	CompletableFuture<String> laundry = CompletableFuture.supplyAsync(() -> {
+	    sleep(3000);
+	    return "Laundry done!";
+	});
+
+	CompletableFuture<Void> all = CompletableFuture.allOf(cookies, laundry);
+	all.join();
+
+	System.out.println(cookies.join());
+	System.out.println(laundry.join());
+
+}
